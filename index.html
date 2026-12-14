@@ -16,7 +16,11 @@
   <meta property="og:image" content="https://www.laynefester.me/assets/layne-fester-portrait.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/tabicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -35,10 +39,12 @@
 
   <main id="main">
     <section class="hero">
-      <div class="container">
-        <div>
+      <div class="container hero-grid">
+        <div class="hero-intro">
           <h1>Layne Fester</h1>
           <p class="subtitle"><span>Computer Science at UW–Milwaukee</span><span class="sep" aria-hidden="true"> &middot; </span><span>CompTIA Security+</span></p>
+        </div>
+        <div class="hero-body">
           <p>I'm the IT administrator for Ehlert Welding, a five-person welding company in Byron, WI. I take care of Microsoft 365, email, DNS, the company website, and whatever goes wrong with the computers and printers.</p>
           <p>At home I run a Proxmox lab where I practice Active Directory administration and security logging.</p>
           <p>I graduate in May 2029 and I'm looking for a <strong>Summer 2027 IT or cybersecurity internship</strong>.</p>
@@ -48,13 +54,14 @@
           </div>
         </div>
         <picture class="hero-photo">
+          <source media="(max-width: 899px)" srcset="/assets/layne-fester-portrait-small.webp" type="image/webp">
           <source srcset="/assets/layne-fester-portrait.webp" type="image/webp">
           <img src="/assets/layne-fester-portrait.jpg" width="800" height="794" alt="Portrait of Layne Fester">
         </picture>
       </div>
     </section>
 
-    <section class="container" aria-label="Highlights">
+    <section class="container home-highlights" aria-label="Highlights">
       <ul class="highlights">
         <li><strong>Microsoft 365 migration</strong><span>Moved a small business's email to Exchange Online after an outage and set up SPF, DKIM, DMARC, and MFA.</span></li>
         <li><strong>Security logging lab</strong><span>Active Directory, Sysmon, and Wazuh running across five VMs on Proxmox.</span></li>
