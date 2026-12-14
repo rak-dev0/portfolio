@@ -16,7 +16,11 @@
   <meta property="og:image" content="https://www.laynefester.me/assets/layne-fester-portrait.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/tabicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -36,11 +40,9 @@
   <main id="main">
     <div class="container resume">
       <header class="page-head resume-head">
-        <div>
-          <h1>Résumé</h1>
-          <p class="lede">Computer Science student and CompTIA Security+ holder looking for a Summer 2027 IT internship. Handle IT for a five-person business (Microsoft 365, networking, computers, printers, and web hosting) and practice Windows/Linux administration in a Proxmox homelab.</p>
-        </div>
-        <a class="btn btn--secondary" href="/assets/Layne-Fester-Resume.pdf" download>Download PDF</a>
+        <h1>Résumé</h1>
+        <p class="lede">Computer Science student and CompTIA Security+ holder looking for a Summer 2027 IT internship. Handle IT for a five-person business (Microsoft 365, networking, computers, printers, and web hosting) and practice Windows/Linux administration in a Proxmox homelab.</p>
+        <a class="btn" href="/assets/Layne-Fester-Resume.pdf" download><svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
       </header>
 
       <div class="resume-grid">

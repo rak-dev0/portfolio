@@ -16,7 +16,11 @@
   <meta property="og:image" content="https://www.laynefester.me/assets/layne-fester-portrait.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/tabicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -40,29 +44,29 @@
         <p class="lede">Work I've done as IT administrator for a small business, plus a lab I built to learn Windows administration and security logging.</p>
       </header>
 
-      <div class="card-grid">
-        <article class="card card--featured">
-          <h2>Email Migration &amp; Website Recovery</h2>
+      <div class="project-list">
+        <article class="project">
+          <h2 class="project-title"><a href="/ehlert-recovery/">Email Migration &amp; Website Recovery</a></h2>
           <p class="meta">IT Administrator &middot; Ehlert Welding Co., Inc.</p>
-          <p>The company's old host went down and took email and the website with it. I moved email to Microsoft 365, set up SPF, DKIM, DMARC, and MFA, moved DNS to Cloudflare, and rebuilt the website.</p>
+          <p class="project-summary">The company's old host went down and took email and the website with it. I moved email to Microsoft 365, set up SPF, DKIM, DMARC, and MFA, moved DNS to Cloudflare, and rebuilt the website.</p>
           <ul class="tags"><li class="tag">Microsoft 365</li><li class="tag">Exchange Online</li><li class="tag">Cloudflare DNS</li><li class="tag">SPF / DKIM / DMARC</li></ul>
-          <div class="btn-row"><a class="btn" href="/ehlert-recovery/">Read the case study</a></div>
+          <a class="arrow-link project-more" href="/ehlert-recovery/">Read the case study</a>
         </article>
 
-        <article class="card">
-          <h2>Active Directory &amp; Security Logging Homelab</h2>
+        <article class="project">
+          <h2 class="project-title"><a href="/homelab/">Active Directory &amp; Security Logging Homelab</a></h2>
           <p class="meta">Personal project</p>
-          <p>Five VMs on Proxmox: an Active Directory domain, a domain-joined Windows 11 workstation, Ubuntu services, Wazuh, and Kali. Windows auditing, Sysmon, and PowerShell logs all feed into Wazuh.</p>
+          <p class="project-summary">Five VMs on Proxmox: an Active Directory domain, a domain-joined Windows 11 workstation, Ubuntu services, Wazuh, and Kali. Windows auditing, Sysmon, and PowerShell logs all feed into Wazuh.</p>
           <ul class="tags"><li class="tag">Proxmox</li><li class="tag">Active Directory</li><li class="tag">Group Policy</li><li class="tag">Wazuh / Sysmon</li></ul>
-          <div class="btn-row"><a class="btn" href="/homelab/">See the lab</a></div>
+          <a class="arrow-link project-more" href="/homelab/">See the lab</a>
         </article>
 
-        <article class="card">
-          <h2>NAS Backups &amp; Camera Installation</h2>
+        <article class="project">
+          <h2 class="project-title"><a href="/camera-nas/">NAS Backups &amp; Camera Installation</a></h2>
           <p class="meta">IT Administrator &middot; Ehlert Welding Co., Inc.</p>
-          <p>Set up a NAS for file backups from two office computers, tested restores, and installed a four-camera DVR system.</p>
+          <p class="project-summary">Set up a NAS for file backups from two office computers, tested restores, and installed a four-camera DVR system.</p>
           <ul class="tags"><li class="tag">NAS</li><li class="tag">Backups</li><li class="tag">DVR cameras</li></ul>
-          <div class="btn-row"><a class="btn" href="/camera-nas/">Read more</a></div>
+          <a class="arrow-link project-more" href="/camera-nas/">Read more</a>
         </article>
       </div>
     </div>
