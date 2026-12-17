@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tracing a PowerShell Command Back to an RDP Login | Layne Fester</title>
+  <meta name="description" content="How I correlated Windows events 4688 and 4624 and tested a Wazuh rule for whoami /all.">
+  <link rel="canonical" href="https://www.laynefester.me/wazuh-investigation/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Layne Fester">
+  <meta property="og:title" content="Tracing a PowerShell Command Back to an RDP Login | Layne Fester">
+  <meta property="og:description" content="How I correlated Windows events 4688 and 4624 and tested a Wazuh rule for whoami /all.">
+  <meta property="og:url" content="https://www.laynefester.me/wazuh-investigation/">
+  <meta property="og:image" content="https://www.laynefester.me/assets/layne-fester-portrait.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/tabicon.png" type="image/png">
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/wazuh-investigation/case.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-name" href="/">Layne Fester</a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/projects/" aria-current="page">Projects</a>
+        <a class="nav-link" href="/resume/">Résumé</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container container--narrow article">
+      <header class="page-head">
+        <a class="back-link" href="/projects/">&larr; All projects</a>
+        <p class="eyebrow">Personal project</p>
+        <h1>Tracing a PowerShell Command Back to an RDP Login</h1>
+        <p class="lede">My first run of <code>whoami /all</code> appeared in Wazuh as “A process was created.” I wanted to spot requests for group memberships and privileges without raising the alert level for a simple username check.</p>
+        <dl class="glance">
+          <div><dt>Tested</dt><dd>December 17, 2026</dd></div>
+          <div><dt>Platform</dt><dd>Windows 11 in my <a href="/homelab/">Proxmox lab</a></dd></div>
+          <div><dt>Result</dt><dd>Both controls passed. Only the /all test reached level 5.</dd></div>
+        </dl>
+      </header>
+
+      <h2>What changed in Wazuh</h2>
+      <table>
+        <thead><tr><th scope="col">Test</th><th scope="col">Command</th><th scope="col">Rule</th><th scope="col">Level</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Before</th><td>whoami /all</td><td>67027</td><td>3</td></tr>
+          <tr><th scope="row">Negative control</th><td>whoami</td><td>67027</td><td>3</td></tr>
+          <tr><th scope="row">Positive control</th><td>whoami /all</td><td>100101</td><td><strong>5</strong></td></tr>
+        </tbody>
+      </table>
+      <p>I ran all three commands in the same PowerShell session. After loading my rule, I ran plain <code>whoami</code> first, then added <code>/all</code>. The second alert identified the user and mapped the activity to MITRE ATT&amp;CK T1033, System Owner/User Discovery.</p>
+
+      <h2>How I traced the command</h2>
+      <p>I started with Windows Security event 4688, which recorded the new process. On the same workstation, I matched its subject logon ID to the target logon ID in event 4624. That successful Remote Desktop login came from my own computer.</p>
+      <p>I then matched the creator process ID to the PowerShell launch record. Explorer had started PowerShell without extra arguments. I found two direct children in the original search, both running with limited tokens.</p>
+      <pre aria-label="Original process tree">explorer.exe
+  └─ powershell.exe
+       ├─ conhost.exe
+       └─ whoami.exe /all</pre>
+      <p>I closed the case as authorized lab activity. If the account or source were unfamiliar, the parent process unexpected, or the commands that followed suspicious, I’d escalate with the login and process records.</p>
+
+      <h2>How the rule works</h2>
+      <p>Rule 100101 builds on Wazuh rule 67027. It checks event 4688 for an executable path ending in <code>whoami.exe</code> and a separate <code>/all</code> argument. It needs command-line logging. It can match outside PowerShell or Remote Desktop, too.</p>
+      <details><summary>View the rule I tested (100101.xml)</summary><pre tabindex="0">&lt;group name="windows,custom_detection,"&gt;
+  &lt;rule id="100101" level="5"&gt;
+    &lt;if_sid&gt;67027&lt;/if_sid&gt;
+    &lt;field name="win.system.eventID"&gt;^4688$&lt;/field&gt;
+    &lt;field name="win.eventdata.newProcessName" type="pcre2"&gt;(?i)\\whoami\.exe$&lt;/field&gt;
+    &lt;field name="win.eventdata.commandLine" type="pcre2"&gt;(?i)\s/all(?:\s|$)&lt;/field&gt;
+    &lt;description&gt;Identity discovery detected: whoami /all executed by $(win.eventdata.subjectUserName)&lt;/description&gt;
+    &lt;mitre&gt;
+      &lt;id&gt;T1033&lt;/id&gt;
+    &lt;/mitre&gt;
+  &lt;/rule&gt;
+&lt;/group&gt;</pre></details>
+      <h2>What the tests proved</h2>
+      <p>The rule distinguished these two commands in one session. An administrator might run either during troubleshooting, so I’d still check the session before deciding what happened. To measure false positives, I’d need more examples of everyday use.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 Layne Fester</span>
+      <nav aria-label="Elsewhere">
+        <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#108;&#100;&#102;&#101;&#115;&#116;&#101;&#114;&#64;&#117;&#119;&#109;&#46;&#101;&#100;&#117;">Email</a>
+        <a href="https://www.linkedin.com/in/layne-fester/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/rak-dev0" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

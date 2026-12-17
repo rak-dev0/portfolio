@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Projects | Layne Fester</title>
-  <meta name="description" content="Email migration and website recovery, an Active Directory and Wazuh homelab, and NAS backup and camera work by Layne Fester.">
+  <meta name="description" content="Layne Fester’s Wazuh detection lab, Windows administration projects, email recovery and NAS backups.">
   <link rel="canonical" href="https://www.laynefester.me/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Layne Fester">
   <meta property="og:title" content="Projects | Layne Fester">
-  <meta property="og:description" content="Email migration and website recovery, an Active Directory and Wazuh homelab, and NAS backup and camera work by Layne Fester.">
+  <meta property="og:description" content="Layne Fester’s Wazuh detection lab, Windows administration projects, email recovery and NAS backups.">
   <meta property="og:url" content="https://www.laynefester.me/projects/">
   <meta property="og:image" content="https://www.laynefester.me/assets/layne-fester-portrait.jpg">
   <meta name="twitter:card" content="summary">
@@ -45,6 +45,14 @@
       </header>
 
       <div class="project-list">
+        <article class="project">
+          <h2 class="project-title"><a href="/wazuh-investigation/">Tracing a PowerShell Command Back to an RDP Login</a></h2>
+          <p class="meta">Personal project</p>
+          <p class="project-summary">I traced whoami /all back to my Remote Desktop session, then wrote a Wazuh rule that raised the alert from level 3 to 5. I tested plain whoami to make sure it stayed at level 3.</p>
+          <ul class="tags"><li class="tag">Wazuh</li><li class="tag">Windows Security</li><li class="tag">PowerShell</li><li class="tag">MITRE ATT&amp;CK T1033</li></ul>
+          <a class="arrow-link project-more" href="/wazuh-investigation/">Read the investigation</a>
+        </article>
+
         <article class="project">
           <h2 class="project-title"><a href="/ehlert-recovery/">Email Migration &amp; Website Recovery</a></h2>
           <p class="meta">IT Administrator &middot; Ehlert Welding Co., Inc.</p>

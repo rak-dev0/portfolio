@@ -1,0 +1,8 @@
+table {width:100%; border-collapse:collapse; font-size:clamp(.78rem,3.4vw,1rem); text-align:left}
+th,td {padding:.75rem .15rem; border-bottom:1px solid var(--line); text-align:left}
+tbody th {font-weight:400; width:32%}
+td,code,pre {font-family:var(--mono); font-size:.92em}
+td {white-space:nowrap}
+pre {overflow:auto; padding:1rem; border:1px solid var(--line); border-radius:var(--radius); line-height:1.7}
+summary {cursor:pointer; font-weight:600}
+details {margin-top:1rem}
